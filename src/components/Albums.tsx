@@ -1,8 +1,7 @@
-import { useState, useEffect } from 'react'
-import Photos from './Photos.tsx'
+import { useState, useEffect } from 'react';
+import Photos from './Photos'
 
 type Album = {
-    userId: number,
     id: number,
     title: string
 }
@@ -13,11 +12,11 @@ const Albums = () => {
     const fetchAlbums = async () => {
         try {
             const response = await fetch('https://jsonplaceholder.typicode.com/albums')
-            const albumsJson = await response.json()
-            setAlbums(albumsJson)
+            const data = await response.json()
+            setAlbums(data);
         }
         catch (err) {
-            console.log(err)
+            console.log(err);
         }
     }
 
@@ -27,12 +26,10 @@ const Albums = () => {
 
     return (
         <>
-            {albums.map((album, index) =>
-                <div key={index} className="album">
-                    <h1>{album.title}</h1>
-                    <div className="albums">
-                        <Photos albumId={album.id} />
-                    </div>
+            {albums.map(album =>
+                <div key={album.id} id="album">
+                    <h2>Album Title: {album.title}</h2>
+                    <Photos albumId={album.id} />
                 </div>
             )}
         </>
@@ -40,4 +37,4 @@ const Albums = () => {
 }
 
 
-export default Albums
+export default Albums;
